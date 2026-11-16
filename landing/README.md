@@ -48,13 +48,16 @@ The demo mirrors the signed-in console: the same ShieldLock mark, zinc/teal pale
 
 ## Deploy to Cloudflare Pages
 
-The site can be exported as static assets and uploaded to Cloudflare Pages. Build with the production origin baked in:
+The Pages project `wireguard-console-landing` is connected to this GitHub repository. Pushes to `main` deploy automatically with:
 
-```bash
-NEXT_OUTPUT=export NEXT_PUBLIC_SITE_URL=https://wireguard-console.g-studio.dev pnpm build
-```
+- **Root directory:** `landing`
+- **Build command:** `pnpm install --frozen-lockfile && NEXT_OUTPUT=export NEXT_PUBLIC_SITE_URL=https://wireguard-console.g-studio.dev pnpm build`
+- **Build output directory:** `out`
+- **Production branch:** `main`
 
-Upload the contents of `out/` as a Pages project, then attach `wireguard-console.g-studio.dev` under **Custom domains**. Security headers and the OG image content type are supplied by `public/_headers`; `next.config.ts` disables the server-only `headers()` hook when `NEXT_OUTPUT=export`.
+The project serves `wireguard-console.g-studio.dev` and `wireguard-console-landing.pages.dev`. Security headers and the OG image content type come from `public/_headers`; `next.config.ts` disables the server-only `headers()` hook when `NEXT_OUTPUT=export`.
+
+For a manual export, run the same build command locally and upload `out/`; the Git integration is preferred.
 
 ## Deploy with Docker
 
