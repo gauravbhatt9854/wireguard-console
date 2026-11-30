@@ -10,8 +10,8 @@ services:
         max-size: "10m"
         max-file: "3"
     ports:
-      - "80"
-      - "443"
+      - "8082:80"
+      - "4043:443"
     environment:
       CONSOLE_DOMAIN: ${CONSOLE_DOMAIN}
       # TLS mode. Empty/absent = domain mode with public ACME certs.
